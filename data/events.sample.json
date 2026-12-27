@@ -1,0 +1,12 @@
+{
+  "sample": true,
+  "_note": "SAMPLE DATA for the prototype only. Names, dates and URLs come from the Church Center calendar, but staff must confirm which events are public before launch. 'featured' = shows on the homepage. 'registration' = open | closed | (absent). Production feed = curated endpoint (see docs/SITE-PLAN.md).",
+  "events": [
+    { "name": "Weapons of Worship", "starts_at": "2026-11-20T23:00:00Z", "repeats": "", "location": "", "featured": true, "registration": "open", "church_center_url": "https://graceformonroe.churchcenter.com/calendar/event/241918326" },
+    { "name": "Hearing God 2.0", "starts_at": "2026-11-19T23:00:00Z", "repeats": "Every other Thursday", "location": "", "featured": true, "church_center_url": "https://graceformonroe.churchcenter.com/calendar/event/234521855" },
+    { "name": "Joy Filled Relationships", "starts_at": "2026-11-22T14:00:00Z", "repeats": "Every Sunday", "location": "Grace Monroe", "featured": true, "church_center_url": "https://graceformonroe.churchcenter.com/calendar/event/226510665" },
+    { "name": "Young Married Grace Group", "starts_at": "2026-11-22T14:30:00Z", "repeats": "Every Sunday", "location": "", "featured": true, "church_center_url": "https://graceformonroe.churchcenter.com/calendar/event/234521162" },
+    { "name": "ReEngage", "starts_at": "2026-11-22T20:00:00Z", "repeats": "Every Sunday", "location": "", "church_center_url": "https://graceformonroe.churchcenter.com/calendar/event/234449166" },
+    { "name": "Rooted Group (Howard)", "starts_at": "2026-11-22T21:00:00Z", "repeats": "Every Sunday", "location": "", "church_center_url": "https://graceformonroe.churchcenter.com/calendar/event/234522158" }
+  ]
+}
