@@ -1,42 +1,8 @@
 {
  "sample": false,
- "snapshot": "2026-12-17",
+ "snapshot": "2026-12-28",
  "source": "Church Center Registrations (graceformonroe.churchcenter.com/registrations), open and unarchived signups",
  "events": [
-  {
-   "id": "4065065",
-   "name": "Christmas Eve at Grace Monroe",
-   "starts_at": "2026-12-24T19:00:00Z",
-   "ends_at": "2026-12-25T04:45:00Z",
-   "church_center_url": "https://graceformonroe.churchcenter.com/registrations/events/4065065",
-   "registration": "open",
-   "featured": true,
-   "date_label": "Dec 24",
-   "time_label": "2:00, 4:00, 6:00 & 11:00 PM",
-   "location": "Grace Monroe, 315 N Madison Ave"
-  },
-  {
-   "id": "4064726",
-   "name": "Blanket Drive",
-   "starts_at": "2026-12-01T23:00:00Z",
-   "ends_at": "2026-12-19T00:00:00Z",
-   "church_center_url": "https://graceformonroe.churchcenter.com/registrations/events/4064726",
-   "registration": "open",
-   "featured": false,
-   "all_day": true,
-   "repeats": "Through Dec 18"
-  },
-  {
-   "id": "4073599",
-   "name": "Christmas Bazaar Purchases",
-   "starts_at": "2026-12-06T23:00:00Z",
-   "ends_at": "2026-12-21T00:00:00Z",
-   "church_center_url": "https://graceformonroe.churchcenter.com/registrations/events/4073599",
-   "registration": "open",
-   "featured": false,
-   "all_day": true,
-   "repeats": "Through Dec 20"
-  },
   {
    "id": "3322815",
    "name": "Watch Week 2027",
@@ -73,8 +39,8 @@
   {
    "id": "3750819",
    "name": "KidzLife 2026–2027",
-   "starts_at": "2026-12-23T23:00:00Z",
-   "ends_at": "2026-12-24T00:30:00Z",
+   "starts_at": "2026-12-30T23:00:00Z",
+   "ends_at": "2027-03-31T23:30:00Z",
    "church_center_url": "https://graceformonroe.churchcenter.com/registrations/events/3750819",
    "registration": "open",
    "featured": false,
@@ -83,8 +49,8 @@
   {
    "id": "3839891",
    "name": "Kiddoz Program (childcare for KidzLife and STDNTS volunteers)",
-   "starts_at": "2026-12-23T23:00:00Z",
-   "ends_at": "2026-12-24T00:30:00Z",
+   "starts_at": "2026-12-30T23:00:00Z",
+   "ends_at": "2027-03-31T23:30:00Z",
    "church_center_url": "https://graceformonroe.churchcenter.com/registrations/events/3839891",
    "registration": "open",
    "featured": false,
@@ -93,8 +59,8 @@
   {
    "id": "1688658",
    "name": "Men’s Advance Breakfast",
-   "starts_at": "2027-01-02T12:30:00Z",
-   "ends_at": "2027-01-02T14:00:00Z",
+   "starts_at": "2027-01-09T12:30:00Z",
+   "ends_at": "2027-03-06T14:00:00Z",
    "church_center_url": "https://graceformonroe.churchcenter.com/registrations/events/1688658",
    "registration": "open",
    "featured": false,
@@ -105,7 +71,7 @@
    "id": "1871913",
    "name": "Monthly Prayer & Worship Nights",
    "starts_at": "2027-02-07T23:30:00Z",
-   "ends_at": "2027-02-08T01:00:00Z",
+   "ends_at": "2027-04-05T00:00:00Z",
    "church_center_url": "https://graceformonroe.churchcenter.com/registrations/events/1871913",
    "registration": "open",
    "featured": false,
@@ -167,6 +133,41 @@
    "featured": false,
    "repeats": "Sign up anytime",
    "time_label": ""
+  },
+  {
+   "id": "4117454",
+   "name": "Watch Week Break-Fast Dinner",
+   "starts_at": "2027-01-07T23:30:00Z",
+   "ends_at": "2027-01-08T01:00:00Z",
+   "church_center_url": "https://graceformonroe.churchcenter.com/registrations/events/4117454",
+   "registration": "open",
+   "featured": false,
+   "date_label": "Jan 7",
+   "location": "Student Gym"
+  },
+  {
+   "id": "4111349",
+   "name": "MIX Camp (Middle School)",
+   "starts_at": "2027-06-21T16:00:00Z",
+   "ends_at": "2027-06-24T14:00:00Z",
+   "church_center_url": "https://graceformonroe.churchcenter.com/registrations/events/4111349",
+   "registration": "open",
+   "featured": false,
+   "date_label": "Jun 21–24",
+   "time_label": "",
+   "location": "Lee University, Cleveland, TN"
+  },
+  {
+   "id": "4111551",
+   "name": "MOVE Summer Camp (High School)",
+   "starts_at": "2027-07-12T16:00:00Z",
+   "ends_at": "2027-07-16T16:00:00Z",
+   "church_center_url": "https://graceformonroe.churchcenter.com/registrations/events/4111551",
+   "registration": "open",
+   "featured": false,
+   "date_label": "Jul 12–16",
+   "time_label": "",
+   "location": "Lee University, Cleveland, TN"
   }
  ]
 }
