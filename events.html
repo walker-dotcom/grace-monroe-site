@@ -115,6 +115,7 @@
         </div>
       </div>
       <div>
+        <h2 class="ev-section" id="ev-upcoming-title" hidden>Upcoming</h2>
         <div class="ev-list" id="ev-upcoming" aria-live="polite"><p class="ev-none">Loading events&hellip;</p></div>
         <h2 class="ev-section" id="ev-ongoing-title" hidden>Ongoing</h2>
         <div class="ev-list" id="ev-ongoing"></div>
@@ -187,10 +188,11 @@
     while (m.toISOString().slice(0, 7) <= last) { months.push(m.toISOString().slice(0, 7)); m.setUTCMonth(m.getUTCMonth() + 1); }
 
     upcoming.innerHTML = '';
+    document.getElementById('ev-upcoming-title').hidden = !dated.length;
     months.forEach(function (month) {
-      add(upcoming, 'h2', 'ev-month', utc(month + '-01', { month: 'long', year: 'numeric' }));
       var days = Object.keys(byDay).filter(function (k) { return k.indexOf(month) === 0; }).sort();
-      if (!days.length) add(upcoming, 'p', 'ev-none', 'No events scheduled');
+      if (!days.length) return;
+      add(upcoming, 'h2', 'ev-month', utc(month + '-01', { month: 'long', year: 'numeric' }));
       days.forEach(function (k) {
         add(upcoming, 'h3', 'ev-date', utc(k, { weekday: 'long', month: 'short', day: 'numeric' })).id = 'day-' + k;
         byDay[k].forEach(function (e) { item(upcoming, e); });
