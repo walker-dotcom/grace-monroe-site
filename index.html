@@ -104,9 +104,57 @@ if (/(^|\.)graceformonroe\.com$/.test(location.hostname)) {
 </script>
 
 
+<!-- Watch Week pop-up. Shows once per visit, after the opening doors. Stops showing by itself at the end of Jan 6, 2027
+     (Eastern time). It can be deleted after that. Wording is the staff's, from the Watch Week page. -->
+<style>
+#gm-pop { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; overflow: auto; color: var(--cream); background: var(--navy); border-radius: 28px 0 28px 28px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+#gm-pop[open] { animation: pop-in .6s cubic-bezier(.2,.8,.2,1) both; }
+#gm-pop::backdrop { background: rgba(20, 25, 33, .7); backdrop-filter: blur(3px); }
+#gm-pop .pop-photo { display: block; width: 100%; height: clamp(120px, 26vh, 220px); object-fit: cover; object-position: 50% 40%; }
+#gm-pop .pop-body { padding: 26px 28px 30px; text-align: center; }
+#gm-pop h2 { font-size: clamp(1.7rem, 6vw, 2.2rem); line-height: 1.08; margin: 0 0 8px; }
+#gm-pop .pop-date { font: 700 14px var(--display); color: var(--kraft); margin: 0 0 14px; }
+#gm-pop p { line-height: 1.45; }
+#gm-pop .pop-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+#gm-pop .pop-close { position: absolute; top: 10px; left: 10px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(20,25,33,.65); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(28px) scale(.95); } }
+@media (prefers-reduced-motion: reduce) { #gm-pop[open] { animation: none; } }
+</style>
+<dialog id="gm-pop" class="navy" aria-labelledby="gm-pop-title">
+  <button type="button" class="pop-close" aria-label="Close announcement">&times;</button>
+  <img width="1600" height="1068" class="pop-photo" data-src="assets/img/prayer-huddle-hands.jpg" alt="">
+  <div class="pop-body">
+    <h2 id="gm-pop-title">Grace Monroe Watch Week</h2>
+    <p class="pop-date">Prayer, Worship, &amp; Fasting<br>January 1 &ndash; January 7th, 2027</p>
+    <p>At Grace Monroe, we set aside the first few days of the year to reset our hearts and minds on Jesus through prayer, worship, and fasting together as a church family.</p>
+    <div class="pop-actions">
+      <a class="btn solid" href="watch-week.html">Join Watch Week</a>
+      <a class="btn" href="https://graceformonroe.churchcenter.com/registrations/events/4117454">Break Fast Dinner RSVP</a>
+    </div>
+  </div>
+</dialog>
+<script>
+(function () {
+  var pop = document.getElementById('gm-pop');
+  if (!pop.showModal || location.hash) return;
+  if (Date.now() >= Date.parse('2027-01-07T00:00:00-05:00')) return;
+  try { if (sessionStorage.getItem('gm-watchweek-seen')) return; } catch (e) {}
+  pop.querySelector('.pop-close').addEventListener('click', function () { pop.close(); });
+  pop.addEventListener('click', function (e) { if (e.target === pop) pop.close(); });
+  // Wait for the opening doors to finish
+  setTimeout(function () {
+    var img = pop.querySelector('.pop-photo');
+    img.src = img.dataset.src;
+    pop.showModal();
+    try { sessionStorage.setItem('gm-watchweek-seen', '1'); } catch (e) {}
+  }, document.getElementById('gm-splash') && document.getElementById('gm-splash').className ? 3000 : 700);
+})();
+</script>
+
+
 <!-- 1. THE GATE. Toolkit: service times + location easy to find. Two actions only. -->
 <section class="hero on-dark">
-  <div class="photo"><img width="1300" height="1335" src="assets/img/pentecost-crowd-v2.jpg" alt="Church family gathered outdoors, praying together with hands on one another's shoulders"></div>
+  <div class="photo"><img loading="lazy" decoding="async" width="1300" height="1335" src="assets/img/pentecost-crowd-v2.jpg" alt="Church family gathered outdoors, praying together with hands on one another's shoulders"></div>
   <div class="hero-shade"></div>
   <div class="wrap hero-content">
     <h1>Pursuing God&rsquo;s Heart for the Restoration of All Things</h1>
