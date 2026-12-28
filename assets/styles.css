@@ -1026,3 +1026,28 @@ main > .band.navy:last-child { border-bottom: 1px solid rgba(246, 241, 232, .28)
 /* Alternate sides: media on the right */
 .split.rev .media { order: 1; }
 @media (max-width: 960px) { .split.rev .media { order: 0; } }
+
+/* Help & Care: two columns on anything wider than a phone */
+@media (min-width: 601px) {
+  .three.pair { grid-template-columns: 1fr 1fr; }
+  .three.pair > div { padding: 26px 32px 24px 16px; border: 0; border-bottom: 1px solid rgba(128, 128, 128, .35); }
+  .three.pair > div:nth-child(even) { padding-left: 32px; padding-right: 16px; border-left: 1px solid rgba(128, 128, 128, .35); }
+}
+
+/* Help & Care: Counseling beside Community, each a single column */
+.beside { display: grid; grid-template-columns: 1fr 1fr; gap: 0 64px; align-items: start; }
+.three.stack { grid-template-columns: 1fr; }
+.three.stack > div, .three.stack > div + div { padding: 26px 16px 24px; border: 0; border-bottom: 1px solid rgba(128, 128, 128, .35); }
+@media (max-width: 600px) { .beside { grid-template-columns: 1fr; gap: 48px; } }
+/* thin divider between the two sections */
+@media (min-width: 601px) {
+  .beside { gap: 0 32px; align-items: stretch; }
+  .beside > div + div { border-left: 1px solid rgba(29, 34, 48, .25); padding-left: 32px; }
+}
+
+/* inset text from the divider lines, headings aligned with it */
+.band-head:has(+ .three.pair), .band-head:has(+ .three.stack) { padding-left: 16px; }
+@media (max-width: 600px) { .three.pair > div, .three.pair > div + div { padding-left: 16px; padding-right: 16px; } }
+
+/* keep outline-button text readable on hover over navy */
+.band.navy .btn:not(.solid):hover { color: var(--navy); }
