@@ -23,6 +23,8 @@
 
 *, *::before, *::after { box-sizing: border-box; border-radius: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+/* Phones: jump straight to links. Animated jumps can leave the fixed top bar stranded mid-screen on iPhone. */
+@media (pointer: coarse) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--text); font-size: 15px; font-weight: 400; line-height: 1.35; letter-spacing: -.01em; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
