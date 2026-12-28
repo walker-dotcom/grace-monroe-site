@@ -13,7 +13,7 @@
   <script>document.documentElement.classList.add("js")</script>
   <meta name="events-endpoint" content="">
   <meta name="latest-message-endpoint" content="">
-  <link rel="stylesheet" href="assets/styles.css?v=1798419775">
+  <link rel="stylesheet" href="assets/styles.css?v=1798421503">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,6 +58,32 @@
   </div>
 </header>
 <main id="main">
+<!-- Opening animation: logo centred, then fades to the home page. Shows once per visit; click or press a key to skip. -->
+<style>
+#gm-splash { display: none; }
+#gm-splash.is-on { display: flex; position: fixed; inset: 0; z-index: 100; align-items: center; justify-content: center; background: var(--navy); cursor: pointer; animation: splash-out .7s ease 1.7s forwards; }
+#gm-splash img { width: min(260px, 55vw); height: auto; filter: brightness(0) invert(1); animation: splash-logo 1s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes splash-logo { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { #gm-splash.is-on { display: none; } }
+</style>
+<div id="gm-splash" aria-hidden="true"><img width="2084" height="2084" src="assets/logo/gm-stacked-black.png" alt=""></div>
+<script>
+(function () {
+  var el = document.getElementById('gm-splash');
+  if (location.hash) return;
+  try {
+    if (sessionStorage.getItem('gm-splash-seen')) return;
+    sessionStorage.setItem('gm-splash-seen', '1');
+  } catch (e) {}
+  el.className = 'is-on';
+  function done() { el.remove(); document.removeEventListener('keydown', done); }
+  el.addEventListener('click', done);
+  document.addEventListener('keydown', done);
+  el.addEventListener('animationend', function (ev) { if (ev.animationName === 'splash-out') done(); });
+})();
+</script>
+
 
 <!-- 1. THE GATE. Toolkit: service times + location easy to find. Two actions only. -->
 <section class="hero on-dark">
