@@ -58,115 +58,177 @@
   </div>
 </header>
 <main id="main">
-
-<section class="page-hero on-dark has-photo"><div class="photo" aria-hidden="true"><img width="1800" height="1200" src="assets/img/events-community-day.jpg" alt="" style="object-position:50% 55%"></div><div class="hero-shade"></div>
-  <div class="wrap">
-    <h1>Events</h1>
-    <p>Find something and sign up on Church Center.</p>
-  </div>
-</section>
-
-<!-- Month grid drawn from the same event feed (no embedded calendar). Ongoing items stay in their own list. -->
+<!-- Layout: large centered title, then a mini month calendar beside a list grouped by month and date. Both are drawn from the event feed. -->
 <style>
-.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
-.cal-head h2 { font-size: clamp(2rem, 3.6vw, 2.6rem); }
-.cal-nav { display: flex; gap: 8px; }
-.cal-nav button { font: 700 18px/1 var(--display); width: 44px; height: 44px; background: none; border: 1px solid currentColor; cursor: pointer; color: inherit; }
-.cal-nav button:disabled { opacity: .3; cursor: default; }
-.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid rgba(29, 34, 48, .25); }
-.cal-grid > div { border-right: 1px solid rgba(29, 34, 48, .25); border-bottom: 1px solid rgba(29, 34, 48, .25); }
-.cal-dow { padding: 8px; font-size: 12px; text-transform: uppercase; }
-.cal-day { min-height: 104px; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
-.cal-num { font-size: 13px; }
-.cal-day a { display: block; background: var(--navy); color: var(--cream); font-size: 12px; line-height: 1.25; padding: 4px 6px; text-decoration: none; }
-.cal-day a:hover { text-decoration: underline; }
-@media (max-width: 700px) {
-  .cal-day { min-height: 52px; padding: 4px; }
-  .cal-day a { font-size: 0; height: 8px; padding: 0; }
-  .cal-dow { padding: 6px 2px; text-align: center; font-size: 10px; }
+.ev-page { background: var(--paper); padding-bottom: var(--band, 80px); }
+.ev-title { text-align: center; padding: calc(var(--header-h) + 72px) var(--gutter) 56px; }
+.ev-title h1 { font-size: clamp(2.8rem, 8vw, 6rem); text-transform: uppercase; letter-spacing: -.03em; }
+.ev-title p { margin: 14px 0 0; font-size: 16px; }
+.ev-panel { background: #fff; padding: 32px; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; align-items: start; }
+.ev-side { position: sticky; top: calc(var(--header-h) + 16px); }
+.ev-cal { background: var(--cream); padding: 18px 14px; }
+.ev-cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.ev-cal-head strong { font: 700 17px var(--display); }
+.ev-cal-head button { width: 44px; height: 44px; border: 0; background: none; font-size: 24px; cursor: pointer; color: inherit; }
+.ev-cal-head button:disabled { opacity: .25; cursor: default; }
+.ev-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; row-gap: 4px; font-size: 14px; }
+.ev-days > * { height: 36px; display: flex; align-items: center; justify-content: center; }
+.ev-days b { font-size: 12px; }
+.ev-days span { color: var(--muted); }
+.ev-days button { border: 0; background: var(--navy); color: var(--cream); font: 700 14px var(--text); width: 36px; justify-self: center; border-radius: 50%; cursor: pointer; }
+.ev-days .today { font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.ev-days button.today { color: var(--cream); }
+.ev-section { font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 0 0 20px; }
+.ev-list + .ev-section { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--ink); }
+.ev-month { font-size: 1.25rem; margin: 32px 0 0; }
+.ev-month:first-child { margin-top: 0; }
+.ev-date { font-size: 13px; text-transform: uppercase; letter-spacing: .02em; margin: 24px 0 0; scroll-margin-top: calc(var(--header-h) + 16px); }
+.ev-item { margin-top: 14px; }
+.ev-item h4 { font-size: 1.2rem; line-height: 1.25; margin: 0 0 2px; }
+.ev-item h4 a { color: #7d5c33; text-decoration: none; }
+.ev-item h4 a:hover { text-decoration: underline; }
+.ev-item p { margin: 0; color: var(--muted); }
+.ev-item p a { color: var(--ink); }
+.ev-none { margin: 14px 0 0; padding: 14px; background: var(--cream); text-align: center; color: var(--muted); }
+.ev-more { text-align: center; margin-top: 36px; }
+@media (max-width: 860px) {
+  .ev-panel { grid-template-columns: 1fr; padding: 20px; gap: 32px; }
+  .ev-side { position: static; max-width: 420px; width: 100%; margin: 0 auto; }
 }
 </style>
-<section class="band" id="calendar" hidden style="padding-bottom:0">
-  <div class="wrap">
-    <div class="cal-head">
-      <h2 id="cal-title" aria-live="polite"></h2>
-      <div class="cal-nav"><button type="button" id="cal-prev" aria-label="Previous month">&lsaquo;</button><button type="button" id="cal-next" aria-label="Next month">&rsaquo;</button></div>
-    </div>
-    <div class="cal-grid" id="cal-grid"></div>
-  </div>
-</section>
 
-<section class="band">
-  <div class="wrap">
-    <div class="band-head">
-      <h2>Upcoming</h2>
-      <a class="link" href="https://graceformonroe.churchcenter.com/calendar">Full calendar on Church Center</a>
-    </div>
-    <div class="event-grid" data-kind="upcoming" aria-live="polite">
-      <p class="event-loading">Loading events&hellip;</p>
-    </div>
+<div class="ev-page">
+  <div class="ev-title">
+    <h1>Upcoming Events</h1>
+    <p>Find something and sign up on Church Center.</p>
   </div>
-</section>
-
-<section class="band paper">
   <div class="wrap">
-    <div class="band-head"><h2>Ongoing</h2></div>
-    <div class="event-grid" data-kind="ongoing" aria-live="polite">
-      <p class="event-loading">Loading events&hellip;</p>
+    <div class="ev-panel">
+      <div class="ev-side" id="ev-side" hidden>
+        <div class="ev-cal">
+          <div class="ev-cal-head">
+            <button type="button" id="ev-prev" aria-label="Previous month">&lsaquo;</button>
+            <strong id="ev-title" aria-live="polite"></strong>
+            <button type="button" id="ev-next" aria-label="Next month">&rsaquo;</button>
+          </div>
+          <div class="ev-days" id="ev-days"></div>
+        </div>
+      </div>
+      <div>
+        <div class="ev-list" id="ev-upcoming" aria-live="polite"><p class="ev-none">Loading events&hellip;</p></div>
+        <h2 class="ev-section" id="ev-ongoing-title" hidden>Ongoing</h2>
+        <div class="ev-list" id="ev-ongoing"></div>
+      </div>
     </div>
+    <p class="ev-more"><a class="btn solid" href="https://graceformonroe.churchcenter.com/calendar">Full calendar on Church Center</a></p>
   </div>
-</section>
+</div>
 
 <script>
 (function () {
   var TZ = 'America/New_York';
+  var CC = 'https://graceformonroe.churchcenter.com/calendar';
   var meta = document.querySelector('meta[name="events-endpoint"]');
   var url = (meta && meta.content) || 'data/events.json';
+  var upcoming = document.getElementById('ev-upcoming'), ongoing = document.getElementById('ev-ongoing');
+
   function ymd(ms) { return new Date(ms).toLocaleDateString('en-CA', { timeZone: TZ }); }
-  fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (data) {
-    var today = ymd(Date.now()), days = {}, months = [];
-    data.events.forEach(function (e) {
-      if (e.repeats) return;
+  function fmt(iso, o) { return new Date(iso).toLocaleString('en-US', Object.assign({ timeZone: TZ }, o)); }
+  function utc(key, o) { return new Date(key + 'T12:00:00Z').toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, o)); }
+  function add(parent, tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  }
+
+  function item(parent, e) {
+    var box = add(parent, 'div', 'ev-item');
+    var link = e.church_center_url || CC;
+    add(add(box, 'h4'), 'a', '', e.name).href = link;
+    var time = e.all_day ? 'All day' : fmt(e.starts_at, { hour: 'numeric', minute: '2-digit' }) + (e.ends_at ? '\u2013' + fmt(e.ends_at, { hour: 'numeric', minute: '2-digit' }) : '');
+    if ('time_label' in e) time = e.time_label;
+    var bits = [];
+    if (e.repeats) bits.push(e.repeats);
+    else if (e.date_label && e.date_label.indexOf('\u2013') > -1) bits.push(e.date_label);
+    if (time) bits.push(time);
+    var p = add(box, 'p', '', bits.join(' | '));
+    if (e.registration === 'closed') p.appendChild(document.createTextNode((bits.length ? ' | ' : '') + 'Registration closed'));
+    else if (e.registration === 'open') {
+      if (bits.length) p.appendChild(document.createTextNode(' | '));
+      var a = add(p, 'a', '', 'Register'); a.href = link; a.setAttribute('aria-label', 'Register for ' + e.name);
+    }
+  }
+
+  fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (data) {
+    var now = Date.now(), today = ymd(now);
+    var events = data.events.filter(function (e) { return Date.parse(e.ends_at || e.starts_at) >= now; })
+      .sort(function (a, b) { return Date.parse(a.starts_at) - Date.parse(b.starts_at); });
+    var dated = events.filter(function (e) { return !e.repeats; });
+    var repeating = events.filter(function (e) { return e.repeats; });
+
+    // List each dated event once, under its first day still ahead; mark every day it covers on the calendar
+    var byDay = {}, marked = {};
+    dated.forEach(function (e) {
       var start = ymd(Date.parse(e.starts_at));
       // An end of exactly midnight belongs to the day before
       var end = ymd(Math.max(Date.parse(e.starts_at), Date.parse(e.ends_at || e.starts_at) - 1000));
-      for (var d = new Date(start + 'T12:00:00Z'); d.toISOString().slice(0, 10) <= end; d.setUTCDate(d.getUTCDate() + 1)) {
-        var key = d.toISOString().slice(0, 10);
-        if (key < today) continue;
-        (days[key] = days[key] || []).push(e);
-        if (months.indexOf(key.slice(0, 7)) < 0) months.push(key.slice(0, 7));
+      var first = start < today ? today : start;
+      (byDay[first] = byDay[first] || []).push(e);
+      for (var d = new Date(first + 'T12:00:00Z'); d.toISOString().slice(0, 10) <= end; d.setUTCDate(d.getUTCDate() + 1)) {
+        marked[d.toISOString().slice(0, 10)] = first;
       }
     });
-    if (!months.length) return;
-    months.sort();
-    // Every month from the first event to the last, so none is skipped
-    var all = [], m = new Date(months[0] + '-01T12:00:00Z');
-    while (m.toISOString().slice(0, 7) <= months[months.length - 1]) { all.push(m.toISOString().slice(0, 7)); m.setUTCMonth(m.getUTCMonth() + 1); }
-    var at = 0, grid = document.getElementById('cal-grid'), prev = document.getElementById('cal-prev'), next = document.getElementById('cal-next');
-    function cell(cls, text) { var el = document.createElement('div'); if (cls) el.className = cls; if (text) el.textContent = text; grid.appendChild(el); return el; }
+
+    var keys = Object.keys(marked).sort();
+    var last = keys.length ? keys[keys.length - 1].slice(0, 7) : today.slice(0, 7);
+    var months = [], m = new Date(today.slice(0, 7) + '-01T12:00:00Z');
+    while (m.toISOString().slice(0, 7) <= last) { months.push(m.toISOString().slice(0, 7)); m.setUTCMonth(m.getUTCMonth() + 1); }
+
+    upcoming.innerHTML = '';
+    months.forEach(function (month) {
+      add(upcoming, 'h2', 'ev-month', utc(month + '-01', { month: 'long', year: 'numeric' }));
+      var days = Object.keys(byDay).filter(function (k) { return k.indexOf(month) === 0; }).sort();
+      if (!days.length) add(upcoming, 'p', 'ev-none', 'No events scheduled');
+      days.forEach(function (k) {
+        add(upcoming, 'h3', 'ev-date', utc(k, { weekday: 'long', month: 'short', day: 'numeric' })).id = 'day-' + k;
+        byDay[k].forEach(function (e) { item(upcoming, e); });
+      });
+    });
+
+    if (repeating.length) {
+      document.getElementById('ev-ongoing-title').hidden = false;
+      repeating.forEach(function (e) { item(ongoing, e); });
+    }
+
+    var at = 0, grid = document.getElementById('ev-days');
+    var prev = document.getElementById('ev-prev'), next = document.getElementById('ev-next');
     function draw() {
-      var first = new Date(all[at] + '-01T12:00:00Z');
-      document.getElementById('cal-title').textContent = first.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+      var month = months[at], first = new Date(month + '-01T12:00:00Z');
+      document.getElementById('ev-title').textContent = utc(month + '-01', { month: 'long', year: 'numeric' });
       grid.innerHTML = '';
-      ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(function (n) { cell('cal-dow', n); });
-      for (var i = 0; i < first.getUTCDay(); i++) cell('');
+      ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach(function (n) { add(grid, 'b', '', n); });
+      for (var i = 0; i < first.getUTCDay(); i++) add(grid, 'span');
       var count = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
       for (var n = 1; n <= count; n++) {
-        var day = cell('cal-day'), num = document.createElement('span');
-        num.className = 'cal-num'; num.textContent = n; day.appendChild(num);
-        (days[all[at] + '-' + (n < 10 ? '0' : '') + n] || []).forEach(function (e) {
-          var a = document.createElement('a');
-          a.href = e.church_center_url; a.textContent = e.name; a.title = e.name; day.appendChild(a);
-        });
+        var key = month + '-' + (n < 10 ? '0' : '') + n;
+        var cell = add(grid, marked[key] ? 'button' : 'span', key === today ? 'today' : '', String(n));
+        if (marked[key]) {
+          cell.type = 'button';
+          cell.setAttribute('aria-label', utc(key, { month: 'long', day: 'numeric' }) + ': show events');
+          cell.onclick = (function (target) { return function () { document.getElementById('day-' + target).scrollIntoView({ block: 'start' }); }; })(marked[key]);
+        }
       }
-      while (grid.children.length % 7) cell('');
-      prev.disabled = at === 0; next.disabled = at === all.length - 1;
+      prev.disabled = at === 0; next.disabled = at === months.length - 1;
     }
     prev.onclick = function () { at--; draw(); };
     next.onclick = function () { at++; draw(); };
     draw();
-    document.getElementById('calendar').hidden = false;
-  }).catch(function () {});
+    document.getElementById('ev-side').hidden = false;
+  }).catch(function () {
+    upcoming.innerHTML = '<p class="ev-none">Events are loading slowly. <a href="' + CC + '">See the calendar on Church Center.</a></p>';
+  });
 })();
 </script>
 
