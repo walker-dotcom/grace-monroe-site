@@ -58,16 +58,26 @@
   </div>
 </header>
 <main id="main">
-<!-- Opening animation: logo centred, then fades to the home page. Shows once per visit; click or press a key to skip. -->
+<!-- Opening animation: the logo sits on two navy doors that open from the centre onto the home page. Shows once per visit; click or press a key to skip. -->
 <style>
 #gm-splash { display: none; }
-#gm-splash.is-on { display: flex; position: fixed; inset: 0; z-index: 100; align-items: center; justify-content: center; background: var(--navy); cursor: pointer; animation: splash-out .7s ease 1.7s forwards; }
-#gm-splash img { width: min(260px, 55vw); height: auto; filter: brightness(0) invert(1); animation: splash-logo 1s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes splash-logo { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
-@keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+#gm-splash.is-on { display: block; position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer; }
+#gm-splash .door { position: absolute; top: 0; bottom: 0; overflow: hidden; background: var(--navy); animation: 1.2s cubic-bezier(.7,0,.2,1) 1.4s forwards; }
+#gm-splash .door-l { left: 0; width: 50%; animation-name: splash-left; }
+#gm-splash .door-r { left: 50%; right: 0; animation-name: splash-right; }
+/* Each door shows its own half of the logo, so the logo parts with the doors */
+#gm-splash img { position: absolute; top: 50%; width: min(260px, 55vw); max-width: none; height: auto; filter: brightness(0) invert(1); animation: splash-logo .9s ease both; }
+#gm-splash .door-l img { right: 0; transform: translate(50%, -50%); }
+#gm-splash .door-r img { left: 0; transform: translate(-50%, -50%); }
+@keyframes splash-logo { from { opacity: 0; } to { opacity: 1; } }
+@keyframes splash-left { to { transform: translateX(-100%); } }
+@keyframes splash-right { to { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) { #gm-splash.is-on { display: none; } }
 </style>
-<div id="gm-splash" aria-hidden="true"><img width="2084" height="2084" src="assets/logo/gm-stacked-black.png" alt=""></div>
+<div id="gm-splash" aria-hidden="true">
+  <div class="door door-l"><img width="2084" height="2084" src="assets/logo/gm-stacked-black.png" alt=""></div>
+  <div class="door door-r"><img width="2084" height="2084" src="assets/logo/gm-stacked-black.png" alt=""></div>
+</div>
 <script>
 (function () {
   var el = document.getElementById('gm-splash');
@@ -80,7 +90,7 @@
   function done() { el.remove(); document.removeEventListener('keydown', done); }
   el.addEventListener('click', done);
   document.addEventListener('keydown', done);
-  el.addEventListener('animationend', function (ev) { if (ev.animationName === 'splash-out') done(); });
+  el.addEventListener('animationend', function (ev) { if (ev.animationName === 'splash-right') done(); });
 })();
 </script>
 
