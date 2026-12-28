@@ -58,12 +58,9 @@
   </div>
 </header>
 <main id="main">
-<!-- Layout: large centered title, then a mini month calendar beside a list grouped by month and date. Both are drawn from the event feed. -->
+<!-- Layout: photo header, then a mini month calendar beside a list grouped by month and date. Both are drawn from the event feed. -->
 <style>
-.ev-page { background: var(--paper); padding-bottom: var(--band, 80px); }
-.ev-title { text-align: center; padding: calc(var(--header-h) + 72px) var(--gutter) 56px; }
-.ev-title h1 { font-size: clamp(2.8rem, 8vw, 6rem); text-transform: uppercase; letter-spacing: -.03em; }
-.ev-title p { margin: 14px 0 0; font-size: 16px; }
+.ev-page { background: var(--paper); padding: var(--band, 80px) 0; }
 .ev-panel { background: #fff; padding: 32px; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; align-items: start; }
 .ev-side { position: sticky; top: calc(var(--header-h) + 16px); }
 .ev-cal { background: var(--cream); padding: 18px 14px; }
@@ -97,11 +94,14 @@
 }
 </style>
 
-<div class="ev-page">
-  <div class="ev-title">
-    <h1>Upcoming Events</h1>
+<section class="page-hero on-dark has-photo"><div class="photo" aria-hidden="true"><img width="1800" height="1200" src="assets/img/events-community-day.jpg" alt="" style="object-position:50% 55%"></div><div class="hero-shade"></div>
+  <div class="wrap">
+    <h1>Events</h1>
     <p>Find something and sign up on Church Center.</p>
   </div>
+</section>
+
+<div class="ev-page">
   <div class="wrap">
     <div class="ev-panel">
       <div class="ev-side" id="ev-side" hidden>
