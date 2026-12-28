@@ -13,7 +13,7 @@
   <script>document.documentElement.classList.add("js")</script>
   <meta name="events-endpoint" content="">
   <meta name="latest-message-endpoint" content="">
-  <link rel="stylesheet" href="assets/styles.css?v=1798419775">
+  <link rel="stylesheet" href="assets/styles.css?v=1798421503">
 </head>
 <body data-solid="true">
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,6 @@
   </div>
 </header>
 <main id="main">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
 
 <section class="page-hero on-dark has-photo"><div class="photo" aria-hidden="true"><img width="1800" height="1200" src="assets/img/events-community-day.jpg" alt="" style="object-position:50% 55%"></div><div class="hero-shade"></div>
   <div class="wrap">
@@ -67,7 +66,36 @@
   </div>
 </section>
 
-<!-- Toolkit: a list or grid, never an embedded calendar. Remove past events, mark closed registration, check weekly. -->
+<!-- Month grid drawn from the same event feed (no embedded calendar). Ongoing items stay in their own list. -->
+<style>
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.cal-head h2 { font-size: clamp(2rem, 3.6vw, 2.6rem); }
+.cal-nav { display: flex; gap: 8px; }
+.cal-nav button { font: 700 18px/1 var(--display); width: 44px; height: 44px; background: none; border: 1px solid currentColor; cursor: pointer; color: inherit; }
+.cal-nav button:disabled { opacity: .3; cursor: default; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid rgba(29, 34, 48, .25); }
+.cal-grid > div { border-right: 1px solid rgba(29, 34, 48, .25); border-bottom: 1px solid rgba(29, 34, 48, .25); }
+.cal-dow { padding: 8px; font-size: 12px; text-transform: uppercase; }
+.cal-day { min-height: 104px; padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+.cal-num { font-size: 13px; }
+.cal-day a { display: block; background: var(--navy); color: var(--cream); font-size: 12px; line-height: 1.25; padding: 4px 6px; text-decoration: none; }
+.cal-day a:hover { text-decoration: underline; }
+@media (max-width: 700px) {
+  .cal-day { min-height: 52px; padding: 4px; }
+  .cal-day a { font-size: 0; height: 8px; padding: 0; }
+  .cal-dow { padding: 6px 2px; text-align: center; font-size: 10px; }
+}
+</style>
+<section class="band" id="calendar" hidden style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cal-head">
+      <h2 id="cal-title" aria-live="polite"></h2>
+      <div class="cal-nav"><button type="button" id="cal-prev" aria-label="Previous month">&lsaquo;</button><button type="button" id="cal-next" aria-label="Next month">&rsaquo;</button></div>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap">
     <div class="band-head">
@@ -88,6 +116,59 @@
     </div>
   </div>
 </section>
+
+<script>
+(function () {
+  var TZ = 'America/New_York';
+  var meta = document.querySelector('meta[name="events-endpoint"]');
+  var url = (meta && meta.content) || 'data/events.json';
+  function ymd(ms) { return new Date(ms).toLocaleDateString('en-CA', { timeZone: TZ }); }
+  fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (data) {
+    var today = ymd(Date.now()), days = {}, months = [];
+    data.events.forEach(function (e) {
+      if (e.repeats) return;
+      var start = ymd(Date.parse(e.starts_at));
+      // An end of exactly midnight belongs to the day before
+      var end = ymd(Math.max(Date.parse(e.starts_at), Date.parse(e.ends_at || e.starts_at) - 1000));
+      for (var d = new Date(start + 'T12:00:00Z'); d.toISOString().slice(0, 10) <= end; d.setUTCDate(d.getUTCDate() + 1)) {
+        var key = d.toISOString().slice(0, 10);
+        if (key < today) continue;
+        (days[key] = days[key] || []).push(e);
+        if (months.indexOf(key.slice(0, 7)) < 0) months.push(key.slice(0, 7));
+      }
+    });
+    if (!months.length) return;
+    months.sort();
+    // Every month from the first event to the last, so none is skipped
+    var all = [], m = new Date(months[0] + '-01T12:00:00Z');
+    while (m.toISOString().slice(0, 7) <= months[months.length - 1]) { all.push(m.toISOString().slice(0, 7)); m.setUTCMonth(m.getUTCMonth() + 1); }
+    var at = 0, grid = document.getElementById('cal-grid'), prev = document.getElementById('cal-prev'), next = document.getElementById('cal-next');
+    function cell(cls, text) { var el = document.createElement('div'); if (cls) el.className = cls; if (text) el.textContent = text; grid.appendChild(el); return el; }
+    function draw() {
+      var first = new Date(all[at] + '-01T12:00:00Z');
+      document.getElementById('cal-title').textContent = first.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', year: 'numeric' });
+      grid.innerHTML = '';
+      ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(function (n) { cell('cal-dow', n); });
+      for (var i = 0; i < first.getUTCDay(); i++) cell('');
+      var count = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 0)).getUTCDate();
+      for (var n = 1; n <= count; n++) {
+        var day = cell('cal-day'), num = document.createElement('span');
+        num.className = 'cal-num'; num.textContent = n; day.appendChild(num);
+        (days[all[at] + '-' + (n < 10 ? '0' : '') + n] || []).forEach(function (e) {
+          var a = document.createElement('a');
+          a.href = e.church_center_url; a.textContent = e.name; a.title = e.name; day.appendChild(a);
+        });
+      }
+      while (grid.children.length % 7) cell('');
+      prev.disabled = at === 0; next.disabled = at === all.length - 1;
+    }
+    prev.onclick = function () { at--; draw(); };
+    next.onclick = function () { at++; draw(); };
+    draw();
+    document.getElementById('calendar').hidden = false;
+  }).catch(function () {});
+})();
+</script>
 
 </main>
 <footer class="site-footer">
