@@ -68,39 +68,59 @@ if (/(^|\.)graceformonroe\.com$/.test(location.hostname)) {
 </header>
 <main id="main">
 
-<section class="page-hero on-dark has-photo"><div class="photo" aria-hidden="true"><img width="1800" height="1200" src="assets/img/give-hero.jpg" alt="" style="object-position:50% 40%"></div><div class="hero-shade"></div>
+<section class="page-hero on-dark has-photo"><div class="photo" aria-hidden="true"><img width="1600" height="1067" src="assets/img/give-courtyard-evening.jpg" alt="" style="object-position:50% 74%"></div><div class="hero-shade"></div>
   <div class="wrap">
     <h1>Give</h1>
   </div>
 </section>
 
-<section class="band navy on-dark">
-  <div class="wrap">
-    <div class="three two">
-      <div>
-        <h3 role="heading" aria-level="2">10% of every dollar given goes to mission.</h3>
-        <hr class="give-rule">
-        <h3>5% goes to partnering with the Grace Family of Churches.</h3>
-      </div>
-      <div>
-        <h3>An invitation to become a part of something bigger than yourself.</h3>
-        <p>Your giving fuels the mission and ministry of Grace Monroe to see the Neighborhoods, Nations, and Next Generation transformed by the love of Jesus.</p>
-      </div>
+<style>
+/* One heading size and one text size all the way down the page */
+.give-h { font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.12; margin: 0 0 18px; text-wrap: balance; }
+.give-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+.give-top p, .give-narrow > p { font-size: 17px; line-height: 1.6; }
+.give-card { background: #fff; padding: 40px; border: 4px solid var(--navy); border-radius: 28px 0 28px 28px; }
+.give-card .btn { margin-top: 8px; }
+.give-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; }
+.give-split > div { padding: 8px 32px; }
+.give-split > div + div { border-left: 1px solid rgba(246, 241, 232, .35); }
+.give-split strong { display: block; font: 700 clamp(3.6rem, 9vw, 6rem)/1 var(--display); letter-spacing: -.03em; color: var(--kraft); }
+.give-split span { display: block; max-width: 20rem; margin: 10px auto 0; font: 700 1.25rem/1.3 var(--display); text-wrap: balance; }
+.give-narrow { max-width: 880px; }
+.give-narrow .faq { margin-top: 28px; max-width: none; }
+.give-narrow .faq summary { font-size: 1.15rem; }
+@media (max-width: 760px) {
+  .give-top { grid-template-columns: 1fr; gap: 36px; }
+  .give-card { padding: 28px 22px; }
+  .give-split { grid-template-columns: 1fr; }
+  .give-split > div + div { border-left: 0; border-top: 1px solid rgba(246, 241, 232, .35); margin-top: 24px; padding-top: 32px; }
+}
+</style>
+
+<section class="band">
+  <div class="wrap give-top">
+    <div>
+      <h2 class="give-h">An invitation to become a part of something bigger than yourself.</h2>
+      <p>Your giving fuels the mission and ministry of Grace Monroe to see the Neighborhoods, Nations, and Next Generation transformed by the love of Jesus.</p>
+    </div>
+    <div class="give-card">
+      <h2 class="give-h">Manage Your Account</h2>
+      <p>Online giving is safe and secure, and all gifts are tax-deductible. Create your account, follow the instructions, and start giving. You can also manage recurring giving and view your giving history.</p>
+      <p><a class="btn solid" href="https://graceformonroe.churchcenter.com/giving">Give now</a></p>
     </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap">
-    <h3>Manage Your Account</h3>
-        <p>Online giving is safe and secure, and all gifts are tax-deductible. Create your account, follow the instructions, and start giving. You can also manage recurring giving and view your giving history.</p>
-        <p><a class="btn solid" href="https://graceformonroe.churchcenter.com/giving">Give now</a></p>
+<section class="band navy on-dark">
+  <div class="wrap give-split">
+    <div><strong>10%</strong> <span>of every dollar given goes to mission.</span></div>
+    <div><strong>5%</strong> <span>goes to partnering with the Grace Family of Churches.</span></div>
   </div>
 </section>
 
 <section class="band paper" id="ways">
-  <div class="wrap">
-    <h2>Additional Ways to Give</h2>
+  <div class="wrap give-narrow">
+    <h2 class="give-h">Additional Ways to Give</h2>
     <p>Did you know that non-cash investments such as stocks, bonds, mutual funds, and ETFs can be donated for charitable deductions and without capital gains taxes? Likewise, donor-advised funds and required minimum distributions can even be directed to Grace Monroe. Click below to learn more about these giving opportunities, as well as real estate and other non-liquid assets.</p>
     <p class="band-note">This is a general summary and not financial advice. Please speak with a financial advisor about your situation.</p>
     <div class="faq">
