@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | Grace Monroe</title>
+<style>body{margin:0;background:#363e4b;color:#f6f1e8;font:17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;text-align:center;padding:20vh 24px}a{color:inherit}</style>
+<script>
+/* Forwards addresses from the old website to the matching new page. */
+(function () {
+  var base = /\.github\.io$/.test(location.hostname) ? '/grace-monroe-site' : '';
+  var path = location.pathname.slice(base.length).toLowerCase().replace(/\/+$/, '');
+  var map = {
+    '/our-team': '/team.html', '/mission-values': '/mission.html', '/what-we-believe': '/beliefs.html',
+    '/watchweek': '/watch-week.html', '/grace-family-of-churches': '/grace-family.html', '/welcome': '/visit.html',
+    '/journey': '/next-steps.html', '/churchcamp': '/church-camp.html', '/kidz': '/nextgen.html#kids',
+    '/students': '/nextgen.html#students', '/women': '/adults.html', '/men': '/adults.html', '/home-1': '/'
+  };
+  var pages = ['sermons', 'connect', 'give', 'serve', 'stories', 'baptism', 'camps', 'worship-arts'];
+  var to = map[path];
+  if (!to && path.indexOf('/sermons/') === 0) to = '/sermons.html';
+  if (!to && pages.indexOf(path.slice(1)) > -1) to = path + '.html';
+  if (to) location.replace(base + to);
+  window.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('home').href = base + '/';
+  });
+})();
+</script>
+</head>
+<body>
+<h1>We couldn&rsquo;t find that page.</h1>
+<p><a id="home" href="/">Go to the Grace Monroe home page</a></p>
+</body>
+</html>
