@@ -1049,3 +1049,10 @@ main > .band.navy:last-child { border-bottom: 1px solid rgba(246, 241, 232, .28)
 
 /* keep outline-button text readable on hover over navy */
 .band.navy .btn:not(.solid):hover { color: var(--navy); }
+
+/* Footer channel icons */
+.site-footer .social { display: flex; gap: 6px; list-style: none; padding: 0; margin: 14px 0 0 -10px; }
+.site-footer .social li { margin: 0; }
+.site-footer .social li a { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; opacity: .85; }
+.site-footer .social li a:hover { opacity: 1; }
+.social svg { width: 20px; height: 20px; fill: currentColor; }
