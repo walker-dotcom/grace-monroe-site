@@ -38,10 +38,11 @@ const at=(d,h)=>Date.UTC(2027,0,d+1,h+5), past=(d,h)=>Date.now()>=at(d,h+1);
 const SUN=(d,h)=>d===2&&h>=6&&h<12;
 
 // Starburst: one ray per hour
-let s='',a=0,n=0;const step=360/(161+7*3);
+const burst=()=>{let s='',a=0,n=0;const step=360/(161+7*3);
 FILL.forEach((r,d)=>{const a0=a;[...r].forEach(c=>{const o=c==='0';if(o)n++;s+=`<path d="M-1.1-70L1.1-70L${o?'2.6-138L-2.6-138':'4-248L-4-248'}Z" fill="${o?'#bba58a':'#f6f1e8'}" fill-opacity="${o||c==='2'?1:.72}" transform="rotate(${a.toFixed(2)})"/>`;a+=step});
  const m=((a0+a-step)/2-90)*Math.PI/180;s+=`<text x="${(Math.cos(m)*274).toFixed(1)}" y="${(Math.sin(m)*274).toFixed(1)}">${DAYS[d].slice(0,3)} ${d+1}</text>`;a+=step*3});
-s+=`<svg x="-52" y="-52" width="104" height="104" viewBox="0 0 48 48" fill="none" stroke="#BBA58A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="5" r="3.2"/><path d="M24 8.2v2.3"/><path d="M19.5 10.5h9l8.5 7.5H11z" fill="#BBA58A"/><path d="M13.5 18l3 21.5h15l3-21.5"/><path d="M14.5 39.5h19v5h-19z" fill="#BBA58A"/><path d="M24.8 20.5c.7 4.2 4.900 6.200 4.900 10.900 0 3.700-2.500 6.100-5.700 6.100s-5.600-2.300-5.600-5.700c0-2.600 1.500-3.900 2.200-5.900.8 1 1.200 1.700 1.900 2.100.5-2.600.2-5.200 2.300-7.500z" fill="#BBA58A" stroke="none"/><path d="M24.300 29.500c.4 1.700 2.200 2.600 2.200 4.700 0 1.500-1.100 2.500-2.500 2.500s-2.400-1-2.400-2.400c0-1.900 1.900-2.800 2.700-4.800z" fill="#363e4b" stroke="none"/></svg>`;$('burst').innerHTML=s;$('gaps').textContent=n+' short rust-colored';
+s+=`<svg x="-52" y="-52" width="104" height="104" viewBox="0 0 48 48" fill="none" stroke="#BBA58A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="5" r="3.2"/><path d="M24 8.2v2.3"/><path d="M19.5 10.5h9l8.5 7.5H11z" fill="#BBA58A"/><path d="M13.5 18l3 21.5h15l3-21.5"/><path d="M14.5 39.5h19v5h-19z" fill="#BBA58A"/><path d="M24.8 20.5c.7 4.2 4.900 6.200 4.900 10.900 0 3.700-2.500 6.100-5.700 6.100s-5.600-2.300-5.600-5.700c0-2.600 1.500-3.900 2.200-5.900.8 1 1.200 1.700 1.900 2.100.5-2.600.2-5.200 2.300-7.500z" fill="#BBA58A" stroke="none"/><path d="M24.300 29.500c.4 1.700 2.200 2.600 2.200 4.700 0 1.500-1.100 2.500-2.500 2.500s-2.400-1-2.400-2.400c0-1.900 1.900-2.800 2.700-4.800z" fill="#363e4b" stroke="none"/></svg>`;$('burst').innerHTML=s;$('gaps').textContent=n+' short tan';};burst();
+let live=false;
 $('slist').innerHTML=ST.map((x,i)=>`<button type="button" data-s="${i}"><span>${x.i.map(ico).join('')}</span><h3>${x.n}</h3><span><b><i>${x.at}</i></b> ${x.s}</span><u>Read the sign</u></button>`).join('');
 $('ds').innerHTML=ST.map((x,i)=>`<button type="button" data-s="${i}">${x.i.map(ico).join('')}${x.n}</button>`).join('');
 
@@ -66,6 +67,16 @@ const draw=()=>{
 $('days').onclick=e=>{const b=e.target.closest('button');if(b){day=+b.dataset.d;draw();$('days').children[day].focus()}};
 $('only').onchange=draw;draw();
 
+// Live counts from SignUpGenius (workers/watch-week-counts.js). If they cannot be reached, the December 31 snapshot stays.
+const refresh=()=>fetch('/api/watch-week').then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+ if(!Array.isArray(j.fill)||j.fill.length!==FILL.length||j.fill.some((r,d)=>typeof r!=='string'||r.length!==FILL[d].length||/[^012]/.test(r)))return;
+ const changed=!live||j.fill.join()!==FILL.join();live=true;if(!changed)return;
+ FILL.splice(0,FILL.length,...j.fill);burst();draw();
+ $('raynote').textContent='Long rays have someone signed up.';$('countnote').textContent='Counts update from SignUpGenius every few minutes.';
+}).catch(()=>{});
+refresh();setInterval(()=>{if(!document.hidden)refresh()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+
 // Timer
 let left=3600,end=0,tick=0;
 const show=()=>{const t=Math.max(0,Math.ceil(left));$('clock').textContent=String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0')};
@@ -79,7 +90,7 @@ const open=(d,h)=>{cur=[d,h];const f=FOCUS[d];
  $('dwhen').textContent=`${DAYS[d]}, January ${d+1}, ${span(h)}`;$('dt').textContent=f.t;$('dv').textContent=f.v;
  $('dp').innerHTML=f.p.map(x=>`<p>${x}</p>`).join('');$('msg').textContent='';
  $('dsign').style.display=past(d,h)?'none':'';
- $('find').textContent=past(d,h)?'This hour has finished.':`On SignUpGenius, look for 01/0${d+1}/2027 at ${h12(h)}.`+(FILL[d][h]==='2'?' This hour was full on December 31, and you are still welcome to come.':'');
+ $('find').textContent=past(d,h)?'This hour has finished.':`On SignUpGenius, look for 01/0${d+1}/2027 at ${h12(h)}.`+(FILL[d][h]==='2'?(live?' This hour is full, and you are still welcome to come.':' This hour was full on December 31, and you are still welcome to come.'):'');
  $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Watch Week prayer hour')+'&dates='+stamp(at(d,h))+'/'+stamp(at(d,h+1))+'&location='+encodeURIComponent('Grace Monroe, 315 N Madison Ave, Monroe, GA 30655');
  $('prev').disabled=!d&&!h;$('next').disabled=d===6&&h===FILL[6].length-1;
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};

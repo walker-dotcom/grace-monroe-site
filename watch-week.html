@@ -66,6 +66,8 @@ if (/(^|\.)graceformonroe\.com$/.test(location.hostname)) {
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
   </div>
 </header>
+<!-- Watch Week comes down by itself after January 7, 2027 (Eastern time): visitors are sent to Resources. -->
+<script>if (Date.now() >= Date.parse('2027-01-08T00:00:00-05:00')) location.replace('sermons.html');</script>
 <link rel="stylesheet" href="assets/watch-week.css?v=1798861003">
 <main id="main" class="wk">
 
@@ -84,7 +86,7 @@ if (/(^|\.)graceformonroe\.com$/.test(location.hostname)) {
     </div>
     <figure>
       <svg id="burst" viewBox="-300 -300 600 600" role="img" aria-label="A lantern with one ray for each of the 161 hours of Watch Week"></svg>
-      <figcaption>Each ray is one hour. Long rays had someone signed up on December 31. The <span id="gaps">short tan</span> ones are still waiting for a first person.</figcaption>
+      <figcaption>Each ray is one hour. <span id="raynote">Long rays had someone signed up on December 31.</span> The <span id="gaps">short tan</span> ones are still waiting for a first person.</figcaption>
     </figure>
   </div>
 </section>
@@ -104,7 +106,7 @@ if (/(^|\.)graceformonroe\.com$/.test(location.hostname)) {
   <div class="wk-focus"><div aria-live="polite"><h3 id="fname"></h3><p id="fsub"></p></div>
   <label class="wk-chk"><input type="checkbox" id="only"> Only hours with no one yet</label></div>
   <div id="list"></div>
-  <p class="wk-note">Counts are from the afternoon of December 31 and do not update here. <a href="https://www.signupgenius.com/go/30E0E44AEA622ABFD0-67952367-watch">See live openings on SignUpGenius</a>.</p>
+  <p class="wk-note"><span id="countnote">Counts are from the afternoon of December 31 and do not update here.</span> <a href="https://www.signupgenius.com/go/30E0E44AEA622ABFD0-67952367-watch">See live openings on SignUpGenius</a>.</p>
 </div></section>
 
 <section class="band navy on-dark" id="stations"><div class="wrap">
@@ -185,7 +187,7 @@ if (/(^|\.)graceformonroe\.com$/.test(location.hostname)) {
 </dialog>
 
 </main>
-<script src="assets/watch-week.js?v=1798860896" defer></script>
+<script src="assets/watch-week.js?v=1798861780" defer></script>
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
