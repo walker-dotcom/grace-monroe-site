@@ -919,26 +919,6 @@ body.leaving { opacity: 0; transform: translateY(-8px); transition: opacity .26s
 .mt-orbit, .mt-dot { display: none !important; }
 
 /* Resources: Watch Week */
-#watch-week .ww-intro { max-width: 46rem; font-size: 1.15rem; line-height: 1.55; margin: 6px 0 0; }
-#watch-week .verse { margin: 26px 0 36px; }
-.ww-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.ww-card { position: relative; padding: 30px 28px 32px; border: 1px solid rgba(246, 241, 232, .35); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; transition: border-color .3s, transform .4s var(--ease, ease); overflow: hidden; }
-.ww-card::before { content: ""; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; background: rgba(246, 241, 232, .06); clip-path: polygon(0 0, 100% 50%, 0 100%); transform: translate(20px, 30px) rotate(-12deg); transition: transform .6s var(--ease, ease); }
-.ww-card:hover { border-color: rgba(246, 241, 232, .8); transform: translateY(-3px); }
-.ww-card:hover::before { transform: translate(0, 18px) rotate(0deg); }
-.ww-num { font: 700 .9rem/1 var(--display); letter-spacing: .14em; opacity: .65; }
-.ww-card h3 { font-size: 2rem; margin: 4px 0 8px; }
-.ww-card p { margin: 0 0 18px; line-height: 1.6; flex: 1; }
-.ww-guide { margin-top: 44px; }
-.ww-guide h3 { font-size: 1.5rem; margin: 0 0 12px; }
-.ww-faq { max-width: none; border-top-color: rgba(246, 241, 232, .6); }
-.ww-faq details { border-bottom-color: rgba(246, 241, 232, .3); }
-.ww-faq .a { max-width: 50rem; }
-.ww-faq .a ul { margin: 12px 0 0; padding-left: 1.1rem; }
-.ww-faq .a li { margin: 0 0 8px; line-height: 1.55; }
-.ww-more { margin-top: 30px; }
-@media (max-width: 900px) { .ww-cards { grid-template-columns: 1fr; } }
-#watch-week .lead { max-width: none; font-weight: 600; }
 
 /* Select fields: arrow sits inside the box, away from the edge */
 .field select { -webkit-appearance: none; appearance: none; padding-right: 44px; cursor: pointer; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'><path d='M1 1.5l6 6 6-6' fill='none' stroke='%231d2230' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>"); background-repeat: no-repeat; background-position: right 18px center; background-size: 14px 9px; }
@@ -946,14 +926,6 @@ body.leaving { opacity: 0; transform: translateY(-8px); transition: opacity .26s
 /* Resources: Watch Week as a third resource row, same look as Latest Message and Worship Music */
 #watch-week .ww-verse { font-style: italic; margin: 14px 0 22px; opacity: .85; }
 #watch-week .ww-verse span { font-style: normal; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-left: 6px; }
-#watch-week .ww-more-wrap { margin-top: 56px; }
-.ww-card { border: 1px solid rgba(29, 34, 48, .3); color: var(--ink); }
-.ww-card::before { background: rgba(29, 34, 48, .05); }
-.ww-card:hover { border-color: var(--ink); }
-.ww-faq { border-top-color: var(--ink); }
-.ww-faq details { border-bottom-color: rgba(29, 34, 48, .25); }
-.ww-guide { margin-top: 44px; }
-.ww-guide h3 { color: var(--ink); }
 
 .portrait { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; background: var(--navy); }
 
